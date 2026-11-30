@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.zip
+*.jks
+*.keystore
+keystore.properties
+.idea/
+.DS_Store
+
+# Signing material: never commit private keys
+*.p12
+*.pfx
+signing/
