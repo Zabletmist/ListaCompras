@@ -40,10 +40,10 @@ jobs:
           mkdir -p signing
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
           chmod 600 "$ANDROID_KEYSTORE_PATH"
-          keytool -list -keystore "$ANDROID_KEYSTORE_PATH" \\
-            -storetype PKCS12 \\
-            -storepass "$ANDROID_KEYSTORE_PASSWORD" \\
-            -alias "$ANDROID_KEY_ALIAS"
+          keytool -list -keystore "$ANDROID_KEYSTORE_PATH" \
+              -storetype PKCS12 \
+              -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+              -alias "$ANDROID_KEY_ALIAS"
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
