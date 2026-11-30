@@ -1,7 +1,7 @@
 package com.zabletmist.listacompras.data
 
 import java.util.UUID
-private fun nuevoId(): String = UUID.randomUUID().toString()
+internal fun nuevoId(): String = UUID.randomUUID().toString()
 
 data class Compra(
     val nombre: String,
