@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zabletmist.listacompras.data.Compra
 import com.zabletmist.listacompras.data.Producto
+import com.zabletmist.listacompras.data.MAX_CANTIDAD
 
 private fun errorEntero(texto: String, minimo: Long): String? {
     if (texto.isEmpty()) return null
@@ -43,14 +44,14 @@ private fun errorCantidad(texto: String): String? {
     val error = errorEntero(texto, 1)
     if (error != null || texto.isEmpty()) return error
     val numero = texto.toLongOrNull() ?: return "El número es demasiado grande"
-    return if (numero > Int.MAX_VALUE) "Máximo ${Int.MAX_VALUE}" else null
+    return if (numero > MAX_CANTIDAD) "Máximo $MAX_CANTIDAD" else null
 }
 
 private fun valido(texto: String, minimo: Long): Boolean =
     texto.isNotEmpty() && texto.toLongOrNull()?.let { it >= minimo } == true
 
 private fun validoCantidad(texto: String): Boolean =
-    texto.toLongOrNull()?.let { it in 1..Int.MAX_VALUE.toLong() } == true
+    texto.toLongOrNull()?.let { it in 1..MAX_CANTIDAD.toLong() } == true
 
 @Composable
 fun DialogoPresupuesto(actual: Long, onDismiss: () -> Unit, onGuardar: (Long) -> Unit) {

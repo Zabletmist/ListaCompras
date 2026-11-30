@@ -51,7 +51,7 @@ object Almacen {
             val precio = o.entero("precio")
             val cantidad = if (o.has("cantidad")) o.entero("cantidad") else 1L
             if (nombre.isNotEmpty() && precio != null && precio >= 0 &&
-                cantidad != null && cantidad in 1..Int.MAX_VALUE
+                cantidad != null && cantidad in 1..MAX_CANTIDAD.toLong()
             ) {
                 val id = o.idUnico("id", idsCompras)
                 compras += Compra(nombre, precio, cantidad.toInt(), id)

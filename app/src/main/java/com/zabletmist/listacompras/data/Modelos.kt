@@ -3,6 +3,8 @@ package com.zabletmist.listacompras.data
 import java.util.UUID
 internal fun nuevoId(): String = UUID.randomUUID().toString()
 
+const val MAX_CANTIDAD = 999_999_999
+
 data class Compra(
     val nombre: String,
     val precio: Long,
@@ -36,7 +38,7 @@ data class Datos(
             require(compra.id.isNotBlank() && idsCompras.add(compra.id)) { "Identificador de compra inválido o repetido" }
             require(compra.nombre.isNotBlank()) { "El nombre de una compra está vacío" }
             require(compra.precio >= 0) { "El precio no puede ser negativo" }
-            require(compra.cantidad > 0) { "La cantidad debe ser mayor que cero" }
+            require(compra.cantidad in 1..MAX_CANTIDAD) { "La cantidad debe estar entre 1 y $MAX_CANTIDAD" }
             compra.subtotal
         }
         total // Fuerza la comprobación de desbordamiento de la suma.

@@ -90,6 +90,24 @@ class AlmacenTest {
     }
 
     @Test
+    fun `acepta la cantidad maxima definida`() {
+        val datos = Datos(compras = listOf(Compra("Arroz", 1, MAX_CANTIDAD)))
+        datos.validar()
+        assertEquals(MAX_CANTIDAD, datos.compras.single().cantidad)
+    }
+
+    @Test
+    fun `rechaza cantidades superiores al maximo`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            Datos(compras = listOf(Compra("Arroz", 1, MAX_CANTIDAD + 1))).validar()
+        }
+        val importado = Almacen.parsear(
+            """{"presupuesto":0,"compras":[{"nombre":"Arroz","precio":1,"cantidad":1000000000}],"catalogo":[]}""",
+        )
+        assertTrue(importado.compras.isEmpty())
+    }
+
+    @Test
     fun `no acepta IDs repetidos en un modelo`() {
         val primera = Compra("A", 100, 1, "id-repetido")
         val segunda = Compra("B", 200, 1, "id-repetido")

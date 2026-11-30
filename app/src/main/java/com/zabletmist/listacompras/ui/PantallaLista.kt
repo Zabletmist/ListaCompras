@@ -268,7 +268,12 @@ private fun FilaCompraDeslizable(compra: Compra, onClick: () -> Unit, onEliminar
     val estado = rememberSwipeToDismissBoxState(positionalThreshold = { distancia -> distancia * 0.32f })
 
     LaunchedEffect(estado.currentValue) {
-        if (estado.currentValue == SwipeToDismissBoxValue.EndToStart) onEliminar()
+        if (estado.currentValue == SwipeToDismissBoxValue.EndToStart) {
+            // Restablece el estado antes de quitar la fila. Si Deshacer la inserta
+            // de nuevo con la misma key, no debe conservar el gesto de borrado.
+            estado.reset()
+            onEliminar()
+        }
     }
 
     SwipeToDismissBox(
