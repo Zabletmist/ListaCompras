@@ -142,7 +142,7 @@ fun DialogoAgregar(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = seleccion?.let { "${it.nombre} — ${formato(it.precio)}" }
+                            text = seleccion?.nombre
                                 ?: "Elegir producto",
                             modifier = Modifier.weight(1f),
                             color = if (seleccion != null) p.texto else p.textoSuave,
@@ -154,7 +154,7 @@ fun DialogoAgregar(
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         catalogo.forEach { producto ->
                             DropdownMenuItem(
-                                text = { Text("${producto.nombre} — ${formato(producto.precio)}") },
+                                text = { Text(producto.nombre) },
                                 onClick = {
                                     seleccion = producto
                                     precioCat = producto.precio.toString()
